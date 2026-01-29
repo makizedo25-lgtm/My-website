@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Programs - MOH Ethiopia</title>
+    <style>
+        :root {
+            --primary: #0066cc;
+            --secondary: #2c5164;
+            --accent: #00a859;
+            --light: #f8f9fa;
+            --dark: #003366;
+            --gold: #eebb00;
+            --white: #ffffff;
+            --gray: #555;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: #333;
+        }
+
+        /* Shared Header */
+        .top-header {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .org-name h1 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .org-name p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .main-nav {
+            background: var(--dark);
+            padding: 0 5%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .nav-links li a.active {
+            background: var(--primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,51,102,0.9), rgba(0,51,102,0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1600');
+            color: white;
+            padding: 80px 5% 50px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--accent);
+        }
+
+        .mission-title {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .mission-text {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .mission-image {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            height: 250px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Programs Section */
+        .section-title {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin: 50px 0 30px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .program-icon {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .program-content {
+            padding: 25px;
+        }
+
+        .program-name {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .program-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .program-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .program-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: var(--gray);
+        }
+
+        .program-list li:before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Pillars Section */
+        .pillars-section {
+            background: linear-gradient(135deg, var(--dark), #004080);
+            color: white;
+            padding: 60px 5%;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+
+        .pillars-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pillar-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .pillar-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .pillar-name {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .pillar-desc {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Organizational Structure */
+        .structure-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .org-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .org-node {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            border: 2px solid #e1e5e9;
+            transition: var(--transition);
+        }
+
+        .org-node:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .org-node.main {
+            background: var(--primary);
+            color: white;
+        }
+
+        .org-node.directorate {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Statistics */
+        .stats-section {
+            background: var(--primary);
+            color: white;
+            padding: 60px 5%;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .stats-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-box {
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Home */
+        .back-home {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .mission-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .org-chart {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li a {
+                padding: 15px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 60px 5% 40px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .mission-section, .structure-section {
+                padding: 25px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+ 
+    <header class="top-header">
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                MOH<br>ETH
+            </div>
+            <div class="org-name">
+                <h1>Ministry of Health</h1>
+                <p>Federal Democratic Republic of Ethiopia</p>
+            </div>
+        </div>
+        <button style="background: var(--accent); color: white; border: none; padding: 10px 25px; border-radius: 25px; font-weight: bold; cursor: pointer;">
+            Health Tips
+        </button>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT & PROGRAMS</a></li>
+            <li><a href="projects.html">NEWS & PROJECTS</a></li>
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </nav>
+
+   
+    <div class="page-header">
+        <h1 class="page-title">About Ministry & Programs</h1>
+        <p class="page-subtitle">Our mission, strategic pillars, and healthcare programs serving the Ethiopian population</p>
+    </div>
+
+   
+    <div class="container">
+        
+        <section class="mission-section">
+            <h2 class="mission-title">Our Mission & Vision</h2>
+            <div class="mission-content">
+                <div class="mission-text">
+                    <p>The Ministry of Health of Ethiopia is committed to ensuring the highest standard of health for all Ethiopians through the provision of comprehensive, integrated, and people-centered health services.</p>
+                    <p style="margin-top: 20px;"><strong>Vision:</strong> A healthy and productive society contributing to Ethiopia's prosperity.</p>
+                    <p><strong>Mission:</strong> To provide equitable, accessible, and quality health services through effective leadership, good governance, and efficient resource management.</p>
+                    <p><strong>Core Values:</strong> Equity, Quality, Accountability, Transparency, and People-centeredness.</p>
+                </div>
+                <div class="mission-image">
+                    Health for All Ethiopians
+                </div>
+            </div>
+        </section>
+
+        
+        <h2 class="section-title">Healthcare Programs & Services</h2>
+        
+        <div class="programs-grid">
+            <!-- Program 1 -->
+            <div class="program-card">
+                <div class="program-icon">🏥</div>
+                <div class="program-content">
+                    <h3 class="program-name">Primary Healthcare Services</h3>
+                    <p class="program-desc">Comprehensive primary healthcare services accessible to all communities.</p>
+                    <ul class="program-list">
+                        <li>Immunization Campaigns</li>
+                        <li>Maternal & Child Health</li>
+                        <li>Nutrition Programs</li>
+                        <li>Family Planning</li>
+                        <li>School Health Services</li>
+                    </ul>
+                </div>
+            </div>
+
+           
+            <div class="program-card">
+                <div class="program-icon">🦠</div>
+                <div class="program-content">
+                    <h3 class="program-name">Disease Prevention & Control</h3>
+                    <p class="program-desc">National strategies for controlling communicable and non-communicable diseases.</p>
+                    <ul class="program-list">
+                        <li>HIV/AIDS Prevention</li>
+                        <li>Malaria Control</li>
+                        <li>Tuberculosis Management</li>
+                        <li>Epidemic Preparedness</li>
+                        <li>Non-communicable Diseases</li>
+                    </ul>
+                </div>
+            </div>
+
+          
+            <div class="program-card">
+                <div class="program-icon">💊</div>
+                <div class="program-content">
+                    <h3 class="program-name">Health System Strengthening</h3>
+                    <p class="program-desc">Building resilient health systems for sustainable healthcare delivery.</p>
+                    <ul class="program-list">
+                        <li>Health Infrastructure</li>
+                        <li>Human Resources Development</li>
+                        <li>Medical Supply Chain</li>
+                        <li>Health Financing</li>
+                        <li>Digital Health Systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon">🚑</div>
+                <div class="program-content">
+                    <h3 class="program-name">Emergency & Disaster Response</h3>
+                    <p class="program-desc">Rapid response systems for health emergencies and natural disasters.</p>
+                    <ul class="program-list">
+                        <li>Emergency Medical Services</li>
+                        <li>Disaster Preparedness</li>
+                        <li>Outbreak Response</li>
+                        <li>Field Hospitals</li>
+                        <li>Medical Evacuation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <section class="pillars-section">
+            <h2 class="pillars-title">Strategic Pillars of Transformation</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-number">01</div>
+                    <h3 class="pillar-name">Quality Service Delivery</h3>
+                    <p class="pillar-desc">Ensuring accessible, equitable, and high-quality health services across all regions.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">02</div>
+                    <h3 class="pillar-name">Health System Resilience</h3>
+                    <p class="pillar-desc">Building strong, adaptive health systems capable of responding to emerging challenges.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">03</div>
+                    <h3 class="pillar-name">Digital Transformation</h3>
+                    <p class="pillar-desc">Leveraging technology for improved healthcare delivery and data management.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">04</div>
+                    <h3 class="pillar-name">Partnership & Collaboration</h3>
+                    <p class="pillar-desc">Strengthening partnerships with international organizations and local stakeholders.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="structure-section">
+            <h2 class="section-title">Organizational Structure</h2>
+            <p style="color: var(--gray); margin-bottom: 30px;">The Ministry operates through specialized directorates and regional health bureaus.</p>
+            
+            <div class="org-chart">
+                <div class="org-node main">
+                    <strong>Minister of Health</strong><br>
+                    Dr. Mekdes Daba
+                </div>
+                <div class="org-node directorate">
+                    <strong>State Ministers</strong><br>
+                    (4 State Ministers)
+                </div>
+                <div class="org-node">
+                    <strong>Health Service Delivery</strong><br>
+                    Directorate
+                </div>
+                <div class="org-node">
+                    <strong>Disease Prevention</strong><br>
+                    Directorate
+                </div>
+                <div class="org-node">
+                    <strong>Health Infrastructure</strong><br>
+                    Directorate
+                </div>
+                <div class="org-node">
+                    <strong>Human Resources</strong><br>
+                    Directorate
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <h2 class="stats-title">Our Impact in Numbers</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Health Service Coverage</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">3,200+</div>
+                    <div class="stat-label">Health Facilities</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">50,000+</div>
+                    <div class="stat-label">Health Professionals</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">95%</div>
+                    <div class="stat-label">Child Immunization</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="back-home">
+            <a href="index.html" class="back-btn">← Back to Homepage</a>
+        </div>
+    </div>
+
+  
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Ministry</h3>
+                <p>The Ministry of Health is responsible for national health policy, healthcare services, and public health initiatives across Ethiopia.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div>
+                    <a href="index.html" style="color: #ddd; text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+                    <a href="projects.html" style="color: #ddd; text-decoration: none; display: block; margin-bottom: 10px;">Projects</a>
+                    <a href="contact.html" style="color: #ddd; text-decoration: none; display: block; margin-bottom: 10px;">Contact</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Program Areas</h3>
+                <div>
+                    <span style="display: block; margin-bottom: 8px; color: #ddd;">• Primary Healthcare</span>
+                    <span style="display: block; margin-bottom: 8px; color: #ddd;">• Disease Control</span>
+                    <span style="display: block; margin-bottom: 8px; color: #ddd;">• Health Infrastructure</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Reports & Publications</h3>
+                <p>Access our annual reports, policy documents, and research publications.</p>
+                <button style="background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 3px; margin-top: 10px; cursor: pointer;">Download Reports</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ministry of Health - FDRE Ethiopia. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
